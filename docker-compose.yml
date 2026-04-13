@@ -1,0 +1,49 @@
+services:
+  web:
+    build:
+      context: ./src/web/HealthCryptDemo.Web
+      dockerfile: Dockerfile
+    container_name: healthcrypt-web
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      PolicyProxy__BaseUrl: http://policy-proxy:4000/
+    ports:
+      - "8080:8080"
+    depends_on:
+      - policy-proxy
+    networks:
+      - healthcrypt-net
+
+  policy-proxy:
+    build:
+      context: ./src/policy-proxy
+      dockerfile: Dockerfile
+    container_name: healthcrypt-policy-proxy
+    environment:
+      PORT: 4000
+      CRYPTDB_HOST: cryptdb
+      CRYPTDB_PORT: 3307
+      CRYPTDB_USER: root
+      CRYPTDB_PASSWORD: letmein
+      CRYPTDB_DATABASE: healthcryptdemo
+    ports:
+      - "4000:4000"
+    depends_on:
+      - cryptdb
+    networks:
+      - healthcrypt-net
+
+  cryptdb:
+    build:
+      context: ./src/cryptdb
+      dockerfile: Dockerfile
+    container_name: cryptdb
+    ports:
+      - "3306:3306"
+      - "3307:3307"
+    networks:
+      - healthcrypt-net
+
+networks:
+  healthcrypt-net:
+    driver: bridge

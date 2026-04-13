@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/web/">
+    <Project Path="src/web/HealthCryptDemo.Web/HealthCryptDemo.Web.csproj" />
+  </Folder>
+</Solution>
